@@ -1,0 +1,16 @@
+# 1) Same column names, explicit key, compare all common cols
+report = ds.compare_to(other_df, mapping={"keys": ["id"]})
+
+# 2) Different key names + selected columns (with rename), tolerance + case-insensitive
+mapping = {
+    "keys": {"left": ["id", "date"], "right": ["ID", "dt"]},
+    "columns": {"name": "NAME", "amount": "AMT"},
+    "tolerances": {"amount": 0.01},
+    "ignore_case": {"name": True},
+    "na_equal": True
+}
+json_report = ds.compare_to(other_df, mapping=mapping, Output_Report="json")
+
+# 3) Minimal: rely on unique named index on both frames
+# (will raise if no keys or unique index)
+report = ds.compare_to(other_df)
